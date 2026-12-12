@@ -11,7 +11,7 @@ class items{
     clippos = new PVector(random(width),random(height));
     
     //cup spawn
-    while(sq((200 - cuppos.x))/sq(300/2) + sq((400 - cuppos.y))/sq(4400/2) >=1){
+    while(sq((200 - cuppos.x))/sq(300/2) + sq((400 - cuppos.y))/sq(400/2) >=1){
       cuppos = new PVector(random(width),random(height));
     }
     
