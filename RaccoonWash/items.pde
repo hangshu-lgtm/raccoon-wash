@@ -1,0 +1,65 @@
+class items{
+  
+  PVector position;
+  float cupvelocity = 2;
+  float clipvelocity = 2;
+  PVector cuppos; //cup position  
+  PVector clippos;//clip position
+  
+  items(){
+    cuppos = new PVector(random(width),random(height));
+    clippos = new PVector(random(width),random(height));
+    
+    //cup spawn
+    while(sq((200 - cuppos.x))/sq(300/2) + sq((400 - cuppos.y))/sq(4400/2) >=1){
+      cuppos = new PVector(random(width),random(height));
+    }
+    
+    //clip spawn
+    while(sq((200 - clippos.x))/sq(300/2) + sq((400 - clippos.y))/sq(400/2) >=1){
+      clippos = new PVector(random(width)-200,random(height));
+    }
+  }
+  
+  void display(){  //display items
+  
+  //check position
+  println("cup x",cuppos.x);
+  println("cup y",cuppos.y);
+  println("clip x",clippos.x);
+  println("clip.y",clippos.y);
+  println("---------------------------");
+  
+  
+    image(cupiw,cuppos.x -40 ,cuppos.y -40);
+    image(clip,clippos.x -24 ,clippos.y - 24);
+  }
+  
+  void itfloat(){  //items float on water
+  
+  //cup
+    cuppos.x = cuppos.x + cupvelocity;
+    cuppos.y = cuppos.y + cupvelocity;
+    
+    //clip
+    clippos.x = clippos.x + clipvelocity;
+    clippos.y = clippos.y + clipvelocity;
+    
+  }
+  
+  void collision(){
+  
+    //ellipse(200,400,300,400); //water range
+    
+    ellipse(cuppos.x,cuppos.y,40,40);  //cup collision
+    if(sq((200 - cuppos.x))/sq(300/2) + sq((400 - cuppos.y))/sq(400/2) >= 1 || cuppos.y >= 400){
+      cupvelocity = -cupvelocity;
+    }
+    
+    ellipse(clippos.x,clippos.y,30,30); // clip collision
+    if(sq((200 - clippos.x))/sq(300/2) + sq((400 - clippos.y))/sq(400/2) >= 1 || clippos.y >= 400){
+      clipvelocity = -clipvelocity;
+    }
+  }
+  
+}
