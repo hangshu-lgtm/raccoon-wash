@@ -31,9 +31,10 @@ void draw(){
   rect(-10,360,500,500);
   
   it.itfloat();
-  it.collision();
+  //it.collision();
   it.display();
   rc.display();
+    it.collision();
 }
 
 

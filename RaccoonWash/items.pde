@@ -1,6 +1,6 @@
 class items{
 
-  float v = 2; //velocity
+  float v = 0.5; //velocity
   PVector position;
   PVector cupv; // cup velocity
   PVector clipv; //clip velocity
@@ -48,16 +48,27 @@ class items{
   void collision(){
     
     //cup edge collision
+    fill(255);
+    ellipse(cuppos.x,cuppos.y,60,60);
     if(cuppos.x <= 20 || cuppos.x >=380){
       cupv.x = -cupv.x; } // horizontal
     if(cuppos.y >= 380 || cuppos.y <= 200){
       cupv.y = -cupv.y; } // vertical
     
     //clip edge collision
+    ellipse(clippos.x,clippos.y,40,40);
     if(clippos.x <= 20 || clippos.x >=380){
       clipv.x = -clipv.x;} // horizontal
     if(clippos.y >= 380 || clippos.y <= 200){
       clipv.y = -clipv.y;}// vertical
+      
+    // collision between items
+    if(dist(cuppos.x,cuppos.y,clippos.x,clippos.y) <= 30+20){
+      cupv.x = -cupv.x; cupv.y = -cupv.y;
+      clipv.x = -clipv.x; clipv.y = - clipv.y;
+      
+    } 
+    
     
   } //collision end
   
