@@ -22,11 +22,18 @@ void setup(){
 void draw(){
   background(255);
   image(bg,0,0);
+  
+  //make the water area rect
+  stroke(3);
+  fill(70,209,227);
+  rect(-10,180,500,500);
+  fill(58,143,154);
+  rect(-10,360,500,500);
+  
   it.itfloat();
   it.collision();
   it.display();
   rc.display();
-  //it.spawn();
 }
 
 

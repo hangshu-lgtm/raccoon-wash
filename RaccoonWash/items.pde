@@ -1,31 +1,25 @@
 class items{
-  
-  float v = 0.8; //velocity
+
+  float v = 2; //velocity
   PVector position;
-  PVector cupvelocity;
-  PVector clipvelocity;
+  PVector cupv; // cup velocity
+  PVector clipv; //clip velocity
   PVector cuppos; //cup position  
   PVector clippos;//clip position
   
-  items(){
+   items(){
     cuppos = new PVector(random(width),random(height));
-    clippos = new PVector(random(width),random(height));
-    
-    //direction
-    cupvelocity = PVector.random2D();
-    clipvelocity = PVector.random2D();
-    
-    cupvelocity.mult(v);
-    clipvelocity.mult(v);
-    
+    clippos = new PVector(random(width),random(height));   
+    cupv = new PVector(v,v);
+    clipv = new PVector(v,v);
     
     //cup spawn
-    while(sq((200 - cuppos.x))/sq(300/2) + sq((400 - cuppos.y))/sq(400/2) >=1){
+    while(cuppos.x >=395 ||cuppos.x <=0 || cuppos.y <=185 ||cuppos.y >= 395){
       cuppos = new PVector(random(width),random(height));
     }
     
     //clip spawn
-    while(sq((200 - clippos.x))/sq(300/2) + sq((400 - clippos.y))/sq(400/2) >=1){
+    while(clippos.x >=395 ||clippos.x <=0 || clippos.y <=185 ||clippos.y >= 395){
       clippos = new PVector(random(width)-200,random(height));
     }
   }
@@ -44,38 +38,27 @@ class items{
     image(clip,clippos.x -24 ,clippos.y - 24);
   }
   
-  void itfloat(){  //items float on water
-  
-  //cup
-    //cuppos.x = cuppos.x + cupvelocity;
-    //cuppos.y = cuppos.y + cupvelocity;
-    cuppos.add(cupvelocity);
+  void itfloat(){ // made items float on water
     
-    //clip
-    //clippos.x = clippos.x + clipvelocity;
-    //clippos.y = clippos.y + clipvelocity;
-    clippos.add(clipvelocity);
+    cuppos.add(cupv);
+    clippos.add(clipv);
     
-  }
+  } //float end
   
   void collision(){
-  
-    //ellipse(200,400,300,400); //water range
     
-    ellipse(cuppos.x,cuppos.y,40,40);  //cup collision
-    if(sq((200 - cuppos.x))/sq(300/2) + sq((400 - cuppos.y))/sq(400/2) >= 1 || cuppos.y >= 400){
-      //cupvelocity = -cupvelocity;
-      cupvelocity = PVector.random2D(); //random direction
-      cupvelocity.mult(-v);
-      
-    }
+    //cup edge collision
+    if(cuppos.x <= 20 || cuppos.x >=380){
+      cupv.x = -cupv.x; } // horizontal
+    if(cuppos.y >= 380 || cuppos.y <= 200){
+      cupv.y = -cupv.y; } // vertical
     
-    ellipse(clippos.x,clippos.y,30,30); // clip collision
-    if(sq((200 - clippos.x))/sq(300/2) + sq((400 - clippos.y))/sq(400/2) >= 1 || clippos.y >= 400){
-      //clipvelocity = -clipvelocity;
-      clipvelocity = PVector.random2D();
-      clipvelocity.mult(-v);
-    }
-  }
+    //clip edge collision
+    if(clippos.x <= 20 || clippos.x >=380){
+      clipv.x = -clipv.x;} // horizontal
+    if(clippos.y >= 380 || clippos.y <= 200){
+      clipv.y = -clipv.y;}// vertical
+    
+  } //collision end
   
-}
+} // class end
