@@ -22,11 +22,11 @@ void setup(){
 void draw(){
   background(255);
   image(bg,0,0);
-  rc.display();
-  it.display();
   it.itfloat();
-  //it.spawn();
   it.collision();
+  it.display();
+  rc.display();
+  //it.spawn();
 }
 
 
